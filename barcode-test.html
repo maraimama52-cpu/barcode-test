@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>تجربة مسح الباركود</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+</head>
+
+<body>
+    <h2>إضافة منتج</h2>
+
+    <label>رقم الباركود</label>
+    <input id="barcode" type="text" inputmode="numeric">
+    <button id="scanBtn">مسح</button>
+
+    <div id="reader" style="display: none; width: 300px;"></div>
+
+    <script>
+        let scanner = null;
+
+        document.getElementById("scanBtn").addEventListener("click", () => {
+            if (scanner) return;
+
+            document.getElementById("reader").style.display = "block";
+
+            scanner = new Html5QrcodeScanner("reader", {
+                fps: 10,
+                qrbox: { width: 280, height: 140 }
+            });
+
+            scanner.render(
+                (decodedText) => {
+                    // عند نجاح القراءة نضع الرقم في الحقل ونغلق الكاميرا
+                    document.getElementById("barcode").value = decodedText;
+                    scanner.clear();
+                    scanner = null;
+                    document.getElementById("reader").style.display = "none";
+                },
+                () => { } // تجاهل الإطارات التي لا يوجد فيها باركود
+            );
+        });
+    </script>
+</body>
+
+</html>
